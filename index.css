@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme (default). Values are RGB channels so Tailwind opacity
+   modifiers like bg-forest-950/60 keep working in both themes. */
+:root {
+  --c-forest-950: 247 244 236;
+  --c-forest-900: 241 237 227;
+  --c-forest-800: 233 228 215;
+  --c-forest-700: 222 216 200;
+  --c-forest-600: 210 203 184;
+  --c-cream: 24 32 26;
+  --c-cream-soft: 55 64 56;
+  --c-cream-dim: 96 104 94;
+  --c-amber: 168 118 21;
+  --c-terra: 158 74 42;
+  --c-terra-deep: 125 54 28;
+  --glow: 168 118 21;
+  color-scheme: light;
+}
+
+html.dark {
+  --c-forest-950: 7 13 10;
+  --c-forest-900: 11 19 15;
+  --c-forest-800: 16 28 22;
+  --c-forest-700: 22 38 30;
+  --c-forest-600: 31 53 42;
+  --c-cream: 241 233 216;
+  --c-cream-soft: 228 218 196;
+  --c-cream-dim: 199 189 166;
+  --c-amber: 217 166 72;
+  --c-terra: 196 107 69;
+  --c-terra-deep: 160 85 47;
+  --glow: 217 166 72;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  body,
+  header,
+  section,
+  footer,
+  nav {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease;
+  }
+}
+
+body {
+  @apply bg-forest-950 text-cream antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: rgb(var(--c-amber));
+  color: rgb(var(--c-forest-950));
+}
+
+/* Luminous glow + hover shine for primary CTA buttons */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgb(var(--glow) / 0.3);
+  transition:
+    box-shadow 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 36px rgb(var(--glow) / 0.5);
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+}
+
+.btn-glow:hover::after {
+  transform: translateX(120%);
+  transition: transform 700ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow::after {
+    display: none;
+  }
+}
+
+/* Cursor-tracking border spotlight — add `.spotlight` to any card.
+   Radial highlight rides the 1px border and softly washes the surface. */
+.spotlight {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  position: relative;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgb(var(--glow) / 0.55),
+    rgb(var(--glow) / 0.12) 45%,
+    transparent 70%
+  ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Bento hover polish — lift + gentle image zoom.
+   Usage: .bento on the card, .bento-img on the image inside. */
+.bento {
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 400ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease;
+  will-change: transform;
+}
+
+.bento:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+}
+
+.bento-img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento:hover .bento-img {
+  transform: scale(1.05);
+}
+
+/* Magnetic CTA — pairs with .btn-glow. Cursor pull via --mag-x/--mag-y
+   (set by useMicroInteractions), spring press via active scale. */
+.btn-magnetic {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate(var(--mag-x), var(--mag-y));
+  transition:
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.btn-magnetic:active {
+  transform: translate(var(--mag-x), var(--mag-y)) scale(0.96);
+  transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento:hover {
+    transform: none;
+  }
+  .bento:hover .bento-img {
+    transform: none;
+  }
+  .btn-magnetic {
+    transform: none;
+  }
+  .btn-magnetic:active {
+    transform: scale(0.98);
+  }
+}
